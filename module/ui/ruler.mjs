@@ -1,12 +1,17 @@
 export default class DhpRuler extends foundry.canvas.interaction.Ruler {
-    _getSegmentLabel(segment, totalDistance) {
+    _getWaypointLabelContext(waypoint, state) {
+        const context = super._getWaypointLabelContext(waypoint, state);
+        if (!context) return;
+
         const range = game.settings.get(SYSTEM.id, SYSTEM.SETTINGS.gameSettings.General.RangeMeasurement);
-        if (!range.enabled) return super._getSegmentLabel(segment, totalDistance);
 
-        const segmentDistance = Math.round(segment.distance * 100) / 100;
-        const totalDistanceValue = Math.round(totalDistance * 100) / 100;
+        if (range.enabled) {
+            const distance = this.#getRangeLabel(waypoint.measurement.distance.toNearest(0.01), range);
+            context.cost = { total: distance, units: null };
+            context.distance = { total: distance, units: null };
+        }
 
-        return `${this.#getRangeLabel(segmentDistance, range)} [${this.#getRangeLabel(totalDistanceValue, range)}]`;
+        return context;
     }
 
     #getRangeLabel(distance, settings) {
