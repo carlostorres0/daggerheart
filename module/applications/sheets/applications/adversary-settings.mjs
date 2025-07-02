@@ -146,7 +146,6 @@ export default class DHAdversarySettings extends HandlebarsApplicationMixin(Appl
                         parent: this.actor
                     }
                 );
-            console.log(action);
             await this.actor.update({ 'system.actions': [...this.actor.system.actions, action] });
             await new DHActionConfig(this.actor.system.actions[this.actor.system.actions.length - 1]).render({
                 force: true
